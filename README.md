@@ -16,3 +16,10 @@ This repository documents my progression in Python, from fundamental programming
 
 Understand the concept. Implement it. Test it. Document the learning.
 
+
+## Learning Commitment
+
+- **Daily:** At least one Python lab involving practice, exercises or experimentation.
+- **Weekly:** At least one Python project applying concepts learned.
+
+
