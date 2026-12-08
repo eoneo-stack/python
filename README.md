@@ -7,10 +7,10 @@ This repository documents my progression in Python, from fundamental programming
 
 ## What you'll find here
 
-- **Learning notes** — Concepts, explanations and discoveries.
-- **Exercises** — Practical problems and their solutions.
-- **Experiments** — Small implementations to explore how Python works.
-- **Projects** — Applications built by applying what I've learned.
+- **Labs** — Hands-on practice, exercises and experiments.
+- **Projects** — Practical applications and implementations.
+- **Resources** — Reading materials, learning notes and references.
+
 
 ## Approach
 
