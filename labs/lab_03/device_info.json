@@ -1,1 +1,7 @@
-
+{
+    "name": "Router",
+    "manufacturer": "Cisco",
+    "ip_address": "192.168.1.1",
+    "online": true,
+    "ports": 4
+}
