@@ -1,3 +1,5 @@
+
+
 # Python Loops — Fundamentals Lab
 
 ## 1. Overview
@@ -23,7 +25,9 @@ Understanding loops is essential for building software that processes informatio
 
 **Level:** Fundamentals / Introductory
 
-**File:** `loops.py`
+**Main lab file:** `loops.py`
+
+**Hands-on challenge file:** `loops_hands_on.py`
 
 ---
 
@@ -47,6 +51,8 @@ The lab establishes practical understanding of:
 - Comparing `for` and `while` loops.
 - Understanding the `else` clause associated with loops.
 - Understanding how loop control behaves inside nested loops.
+- Applying loop concepts to a practical engineering problem.
+- Translating a problem description into a complete Python program independently.
 
 ---
 
@@ -242,8 +248,6 @@ for character in network_name:
 Each character is supplied individually.
 
 Iteration includes letters, numbers, spaces, and special characters contained in the string.
-
----
 
 ### 4.5 The `while` loop
 
@@ -803,11 +807,905 @@ The experiments establish the following execution principles:
 
 ---
 
-## 9. Other Concepts to Consider
+## 9. Hands-On Challenge 01 — Network Operations Audit
+
+### 9.1 Challenge objective
+
+Build a command-line Network Operations Audit program that processes a collection of network devices, performs operational checks, responds to different check outcomes, and produces an audit report.
+
+The challenge brings together the loop concepts covered throughout this lab.
+
+It requires the application of repetition, iteration, nested loops, conditions, counters, accumulators, `break`, `continue`, loop `else`, and user-controlled repetition in one practical program.
+
+**Challenge file:** `loops_hands_on.py`
+
+**Challenge level:** Fundamentals — Applied Practice
+
+### 9.2 Scenario
+
+A network operations team needs a simple tool for auditing a collection of network devices.
+
+The system has several devices that must be inspected.
+
+Each device has a name and an operational status. Devices that are online can undergo a series of checks, while offline devices must be recorded as unavailable.
+
+For each online device, the operator performs three checks:
+
+1. Connectivity
+2. Traffic
+3. Signal
+
+The operator provides the result of each check.
+
+The audit must respond differently depending on the result entered.
+
+- `pass`: The check was successful.
+- `fail`: The check was unsuccessful.
+- `skip`: Stop checking the current device and move to the next device.
+- `critical`: Interrupt the entire audit immediately.
+
+The application must also allow the operator to run another audit session or stop the program.
+
+### 9.3 Initial network data
+
+The application must contain at least five network devices.
+
+Each device must have:
+
+- A device name.
+- An operational status.
+
+Example data:
+
+```python
+network_data = {
+    "network_devices": [
+        {"name": "modem", "status": "online"},
+        {"name": "gateway", "status": "online"},
+        {"name": "hub", "status": "offline"},
+        {"name": "repeater", "status": "online"},
+        {"name": "bridge", "status": "offline"}
+    ]
+}
+```
+
+This structure uses a dictionary containing a list of dictionaries.
+
+The outer dictionary groups the network information under one key. The list stores multiple devices, while each device dictionary stores its own properties.
+
+The example provides the initial data structure for the challenge.
+
+### 9.4 Functional requirements
+
+#### Requirement 1 — Process the device collection
+
+Use a `for` loop to process the devices in the network data.
+
+The application must inspect devices individually.
+
+#### Requirement 2 — Handle offline devices
+
+Before performing operational checks, inspect the device's status.
+
+If a device is offline:
+
+- Record it as an offline device.
+- Display an appropriate message.
+- Skip its remaining inspection operations.
+- Continue processing the next device.
+
+An offline device must not undergo connectivity, traffic, or signal checks.
+
+#### Requirement 3 — Inspect online devices
+
+If a device is online:
+
+- Record it as an inspected device.
+- Display an appropriate message.
+- Begin its operational checks.
+
+Each online device must undergo three checks:
+
+- Connectivity
+- Traffic
+- Signal
+
+#### Requirement 4 — Use nested loops
+
+Use a nested loop structure.
+
+The outer loop processes devices.
+
+The inner loop processes the three checks associated with each online device.
+
+The inner loop must complete its work before the outer loop moves to the next device, unless a control statement interrupts it.
+
+#### Requirement 5 — Handle operator input
+
+For every check, request an operator result.
+
+The accepted values are:
+
+| Input | Meaning |
+|---|---|
+| `pass` | The check succeeded. |
+| `fail` | The check failed. |
+| `skip` | Stop the remaining checks for the current device. |
+| `critical` | Interrupt the entire audit. |
+
+The application must reject invalid input and request a valid result again.
+
+An invalid response must not accidentally advance the application to the next check.
+
+#### Requirement 6 — Implement `pass`
+
+When the operator enters `pass`:
+
+- Increase the successful-check counter.
+- Increase the total completed-check counter.
+- Continue with the next check for the same device.
+
+#### Requirement 7 — Implement `fail`
+
+When the operator enters `fail`:
+
+- Increase the failed-check counter.
+- Increase the total completed-check counter.
+- Continue with the next check for the same device.
+
+A failed check must not automatically interrupt the audit.
+
+#### Requirement 8 — Implement `skip`
+
+When the operator enters `skip`:
+
+- Stop performing checks on the current device.
+- Do not perform its remaining checks.
+- Continue with the next device in the outer loop.
+
+The `skip` operation must not terminate the entire audit.
+
+#### Requirement 9 — Implement `critical`
+
+When the operator enters `critical`:
+
+- Mark the audit as interrupted.
+- Stop the remaining checks for the current device.
+- Stop processing the remaining devices.
+- Proceed to generate the audit report.
+
+A critical result must interrupt the entire audit, not merely the current device.
+
+#### Requirement 10 — Track audit statistics
+
+The application must maintain counters for:
+
+- Devices successfully inspected.
+- Offline devices.
+- Total completed checks.
+- Successful checks.
+- Failed checks.
+
+Calculate the inspection success rate using:
+
+\[
+\text{Inspection Success Rate}
+=
+\frac{\text{Devices Inspected}}{\text{Devices Processed}}
+\times 100
+\]
+
+The rate should be handled safely when no devices have been processed.
+
+For this challenge, an online device counts as inspected once it enters inspection, even if a later critical result interrupts its remaining checks.
+
+Inspection success and operational check results are separate measurements.
+
+#### Requirement 11 — Report audit completion
+
+Use the loop `else` clause to distinguish between:
+
+- An audit that processes all devices normally.
+- An audit interrupted by a critical condition.
+
+The report must display the audit status.
+
+#### Requirement 12 — Support repeated audit sessions
+
+Use a `while` loop to allow the operator to run another audit session.
+
+After displaying the report, ask whether another audit should be performed.
+
+If the operator chooses to continue, start a fresh audit session with fresh counters.
+
+If the operator chooses to stop, terminate the application.
+
+### 9.5 Expected output and behaviour
+
+The exact values depend on the operator's inputs.
+
+However, a completed audit should produce a report containing information similar to:
+
+```text
+========== NETWORK AUDIT REPORT ==========
+
+Devices processed: 5
+Devices successfully inspected: 3
+Offline devices: 2
+
+Checks performed: 6
+Successful checks: 4
+Failed checks: 2
+
+Inspection success rate: 60.0%
+
+Audit status: Completed normally.
+```
+
+The example illustrates the report structure. The actual results must be calculated from the audit session rather than hardcoded.
+
+### 9.6 Constraints
+
+The challenge is designed around the concepts covered in the fundamentals lab.
+
+The implementation must:
+
+- Use `for` loops.
+- Use `while` loops.
+- Use nested loops.
+- Use conditional statements.
+- Use counters and accumulators.
+- Use `break`.
+- Use `continue`.
+- Use loop `else`.
+- Use user input.
+- Use the supplied dictionary and list structure.
+
+Do not use:
+
+- Functions defined with `def`.
+- Classes.
+- External libraries.
+- `enumerate()`.
+- List comprehensions.
+- Generator expressions.
+- Other advanced constructs that have not been covered.
+
+The purpose is to apply the concepts already studied, not to introduce additional Python features.
+
+---
+
+## 10. Expected Implementation — Network Operations Audit
+
+The following implementation demonstrates one complete solution to the challenge.
+
+It is provided as a reference implementation for studying the relationship between the requirements and the Python code.
+
+The independent challenge file remains a separate exercise: `loops_hands_on.py`.
+
+```python
+# CODE PURPOSE: Audit network devices, perform three checks per device, handle interruptions, and report inspection results.
+
+# Store the network inventory in a dictionary containing a list of device dictionaries.
+network_data = {
+    "network_devices": [
+        {"name": "modem", "status": "online"},
+        {"name": "gateway", "status": "online"},
+        {"name": "hub", "status": "offline"},
+        {"name": "repeater", "status": "online"},
+        {"name": "bridge", "status": "offline"}
+    ]
+}
+
+# Repeat the audit process until the operator chooses to stop.
+while True:
+
+    # Initialize the number of online devices admitted to inspection.
+    devices_inspected = 0
+
+    # Initialize the number of devices that are offline.
+    offline_devices = 0
+
+    # Initialize the total number of completed operational checks.
+    total_checks = 0
+
+    # Initialize the number of successful operational checks.
+    successful_checks = 0
+
+    # Initialize the number of failed operational checks.
+    failed_checks = 0
+
+    # Track whether a critical result interrupts the current audit.
+    audit_interrupted = False
+
+    # Display the beginning of a new audit session.
+    print("\n========== NETWORK AUDIT STARTED ==========")
+
+    # Process each network device in the inventory.
+    for device in network_data["network_devices"]:
+
+        # Retrieve the current device name.
+        device_name = device["name"]
+
+        # Retrieve the current device status.
+        device_status = device["status"]
+
+        # Track whether the current device's remaining checks were skipped.
+        device_skipped = False
+
+        # Display the device currently being inspected.
+        print(f"\nInspecting {device_name}...")
+
+        # Check whether the current device is offline.
+        if device_status == "offline":
+
+            # Increase the offline-device counter.
+            offline_devices += 1
+
+            # Inform the operator that the device is unavailable.
+            print(f"{device_name} is offline. Inspection failed.")
+
+            # Skip the remaining instructions for this device and move to the next one.
+            continue
+
+        # Count an online device as admitted to inspection.
+        devices_inspected += 1
+
+        # Inform the operator that the device is online.
+        print(f"{device_name} is online. Proceeding with checks.")
+
+        # Define the three operational checks required for each online device.
+        device_checks = ["connectivity", "traffic", "signal"]
+
+        # Process each operational check for the current device.
+        for check_name in device_checks:
+
+            # Repeat input collection until the operator provides an accepted value.
+            while True:
+
+                # Request the result of the current operational check.
+                check_result = input(
+                    f"Enter {check_name} result for {device_name} (pass/fail/skip/critical): "
+                ).lower()
+
+                # Check whether the entered result is one of the accepted values.
+                if check_result in ["pass", "fail", "skip", "critical"]:
+
+                    # Exit the input-validation loop when the result is valid.
+                    break
+
+                # Inform the operator that the entered value is invalid.
+                print("Invalid input. Enter pass, fail, skip, or critical.")
+
+            # Check whether the operator reported a critical condition.
+            if check_result == "critical":
+
+                # Mark the current audit as interrupted.
+                audit_interrupted = True
+
+                # Inform the operator that a critical condition was detected.
+                print(f"Critical condition detected on {device_name}.")
+
+                # Stop the remaining checks for the current device.
+                break
+
+            # Check whether the operator wants to skip the remaining checks for this device.
+            elif check_result == "skip":
+
+                # Mark the current device as having skipped checks.
+                device_skipped = True
+
+                # Inform the operator that the remaining checks will not be performed.
+                print(f"Remaining checks for {device_name} skipped.")
+
+                # Exit the inner check loop without terminating the outer device loop.
+                break
+
+            # Check whether the current operational check passed.
+            elif check_result == "pass":
+
+                # Increase the successful-check counter.
+                successful_checks += 1
+
+                # Increase the total completed-check counter.
+                total_checks += 1
+
+                # Display the successful check result.
+                print(f"{check_name} check passed.")
+
+            # Check whether the current operational check failed.
+            elif check_result == "fail":
+
+                # Increase the failed-check counter.
+                failed_checks += 1
+
+                # Increase the total completed-check counter.
+                total_checks += 1
+
+                # Display the failed check result.
+                print(f"{check_name} check failed.")
+
+        # Check whether a critical condition interrupted the audit.
+        if audit_interrupted:
+
+            # Exit the outer device loop because the entire audit must stop.
+            break
+
+        # Check whether the current device had its remaining checks skipped.
+        if device_skipped:
+
+            # Inform the operator that the device inspection ended early.
+            print(f"{device_name} inspection ended early.")
+
+        # Handle a device whose checks were not skipped or interrupted.
+        else:
+
+            # Inform the operator that the device inspection is complete.
+            print(f"{device_name} inspection completed.")
+
+    # Execute this block only if the outer device loop completes without break.
+    else:
+
+        # Report that every device in the inventory was processed.
+        print("\nAll devices have been processed.")
+
+    # Calculate the number of devices reached by the audit.
+    total_devices_processed = devices_inspected + offline_devices
+
+    # Prevent division by zero when no devices have been processed.
+    if total_devices_processed > 0:
+
+        # Calculate the percentage of processed devices admitted to inspection.
+        inspection_success_rate = (devices_inspected / total_devices_processed) * 100
+
+    # Handle an audit in which no devices were processed.
+    else:
+
+        # Set the inspection success rate to zero.
+        inspection_success_rate = 0
+
+    # Display the audit report heading.
+    print("\n========== NETWORK AUDIT REPORT ==========")
+
+    # Display the number of devices reached by the audit.
+    print(f"Devices processed: {total_devices_processed}")
+
+    # Display the number of online devices admitted to inspection.
+    print(f"Devices successfully inspected: {devices_inspected}")
+
+    # Display the number of offline devices.
+    print(f"Offline devices: {offline_devices}")
+
+    # Display the total number of completed operational checks.
+    print(f"Checks performed: {total_checks}")
+
+    # Display the number of successful operational checks.
+    print(f"Successful checks: {successful_checks}")
+
+    # Display the number of failed operational checks.
+    print(f"Failed checks: {failed_checks}")
+
+    # Display the calculated inspection success rate to one decimal place.
+    print(f"Inspection success rate: {inspection_success_rate:.1f}%")
+
+    # Check whether the audit was interrupted by a critical condition.
+    if audit_interrupted:
+
+        # Report that the audit did not complete normally.
+        print("Audit status: Interrupted by critical condition.")
+
+    # Handle an audit that was not interrupted.
+    else:
+
+        # Report that the audit completed normally.
+        print("Audit status: Completed normally.")
+
+    # Ask the operator whether another audit session should begin.
+    audit_choice = input("\nRun another audit? (yes/no): ").lower()
+
+    # Check whether the operator has chosen to stop.
+    if audit_choice != "yes":
+
+        # Inform the operator that the application is stopping.
+        print("Network monitoring tool stopped.")
+
+        # Terminate the repeated audit sessions.
+        break
+```
+
+---
+
+## 11. Understanding the Implementation
+
+The implementation combines several loops, conditions, variables, and control statements.
+
+Each part contributes to the behaviour of the audit.
+
+### 11.1 Network data structure
+
+```python
+network_data = {
+    "network_devices": [
+        {"name": "modem", "status": "online"},
+        {"name": "gateway", "status": "online"},
+        {"name": "hub", "status": "offline"},
+        {"name": "repeater", "status": "online"},
+        {"name": "bridge", "status": "offline"}
+    ]
+}
+```
+
+The network inventory is stored in a dictionary.
+
+The dictionary contains a key named `network_devices`, whose value is a list.
+
+Each item in that list is another dictionary representing an individual device.
+
+This allows related information to remain grouped together.
+
+The outer dictionary provides access to the collection:
+
+```python
+network_data["network_devices"]
+```
+
+The current device's properties can be accessed through:
+
+```python
+device["name"]
+device["status"]
+```
+
+The outer `for` loop retrieves one device dictionary at a time.
+
+### 11.2 The outer `while` loop
+
+```python
+while True:
+```
+
+This loop controls repeated audit sessions.
+
+It allows the application to perform another audit after generating a report.
+
+`True` keeps the loop running until a `break` statement terminates it.
+
+This is an example of a condition-controlled loop whose termination is managed through loop control.
+
+### 11.3 Initializing counters and state
+
+```python
+devices_inspected = 0
+offline_devices = 0
+total_checks = 0
+successful_checks = 0
+failed_checks = 0
+audit_interrupted = False
+```
+
+These variables track the state of the current audit session.
+
+The counters begin at zero because no devices or checks have been processed yet.
+
+The `audit_interrupted` variable begins as `False` because no critical condition has been detected.
+
+These variables are initialized inside the outer `while` loop.
+
+Consequently, each new audit session starts with fresh statistics.
+
+### 11.4 The outer `for` loop
+
+```python
+for device in network_data["network_devices"]:
+```
+
+This loop processes the network inventory.
+
+During each iteration, `device` receives the next device dictionary from the list.
+
+The loop continues until all available devices have been processed or the loop is interrupted.
+
+### 11.5 Handling offline devices with `continue`
+
+```python
+if device_status == "offline":
+    offline_devices += 1
+    print(f"{device_name} is offline. Inspection failed.")
+    continue
+```
+
+The condition identifies devices that are offline.
+
+The offline counter is increased, and a message is displayed.
+
+The `continue` statement skips the remaining instructions in the current outer-loop iteration.
+
+This means the device does not enter the operational-check process.
+
+The outer loop then advances to the next device.
+
+### 11.6 The inner `for` loop
+
+```python
+device_checks = ["connectivity", "traffic", "signal"]
+
+for check_name in device_checks:
+```
+
+The list contains the three operational checks required for an online device.
+
+The inner loop processes these checks individually.
+
+For each online device, the inner loop starts with connectivity, proceeds to traffic, and then proceeds to signal.
+
+The inner loop operates inside the outer device loop.
+
+This creates the nested-loop structure:
+
+- Outer loop: processes devices.
+- Inner loop: processes checks for the current device.
+
+### 11.7 Input validation using `while`
+
+```python
+while True:
+    check_result = input(
+        f"Enter {check_name} result for {device_name} (pass/fail/skip/critical): "
+    ).lower()
+
+    if check_result in ["pass", "fail", "skip", "critical"]:
+        break
+
+    print("Invalid input. Enter pass, fail, skip, or critical.")
+```
+
+This `while` loop ensures that the operator enters an accepted result.
+
+If the input is valid, `break` terminates the validation loop.
+
+If the input is invalid, the loop repeats and requests another value.
+
+This is a practical example of using a `while` loop when repetition depends on user input.
+
+It also demonstrates that a `break` statement only terminates the loop in which it is placed.
+
+The `break` here exits the input-validation loop. It does not terminate the device loop or the entire audit.
+
+### 11.8 Handling `pass` and `fail`
+
+```python
+elif check_result == "pass":
+    successful_checks += 1
+    total_checks += 1
+```
+
+A successful result increases both the successful-check counter and the total completed-check counter.
+
+The failed-check branch performs a similar operation:
+
+```python
+elif check_result == "fail":
+    failed_checks += 1
+    total_checks += 1
+```
+
+This separates successful checks from failed checks while maintaining the total number of completed checks.
+
+The audit continues to the next check after either result.
+
+### 11.9 Understanding `skip` in nested loops
+
+```python
+elif check_result == "skip":
+    device_skipped = True
+    print(f"Remaining checks for {device_name} skipped.")
+    break
+```
+
+This `break` terminates the inner check loop.
+
+It does not terminate the outer device loop.
+
+After the inner loop ends, execution returns to the outer loop, which can continue processing the next device.
+
+This is different from using `continue` inside the inner loop.
+
+A `continue` would skip only the current check iteration and proceed to the next check.
+
+The challenge requires all remaining checks for the current device to be skipped, so `break` is the appropriate control statement.
+
+### 11.10 Understanding `critical` in nested loops
+
+```python
+if check_result == "critical":
+    audit_interrupted = True
+    print(f"Critical condition detected on {device_name}.")
+    break
+```
+
+The first `break` exits the inner check loop.
+
+However, the challenge requires the entire audit to stop.
+
+A second check is therefore performed after the inner loop:
+
+```python
+if audit_interrupted:
+    break
+```
+
+This second `break` terminates the outer device loop.
+
+The two `break` statements operate at different loop levels:
+
+- The first terminates the inner loop.
+- The second terminates the outer loop.
+
+The `audit_interrupted` variable carries information from the inner loop to the outer loop.
+
+### 11.11 The outer loop `else`
+
+```python
+for device in network_data["network_devices"]:
+    ...
+else:
+    print("\nAll devices have been processed.")
+```
+
+The `else` block executes only when the outer `for` loop completes normally.
+
+If a critical condition causes `break` to terminate the outer loop, the `else` block does not execute.
+
+This provides a direct way to distinguish normal completion from interruption.
+
+### 11.12 Calculating the inspection success rate
+
+```python
+total_devices_processed = devices_inspected + offline_devices
+```
+
+This calculates how many devices were reached by the audit.
+
+The inspection rate is then calculated:
+
+```python
+if total_devices_processed > 0:
+    inspection_success_rate = (devices_inspected / total_devices_processed) * 100
+else:
+    inspection_success_rate = 0
+```
+
+The condition prevents division by zero.
+
+The calculation measures the percentage of processed devices that were online and admitted to inspection.
+
+It does not measure the percentage of successful operational checks.
+
+These are separate measurements.
+
+### 11.13 Repeating or stopping the audit
+
+```python
+audit_choice = input("\nRun another audit? (yes/no): ").lower()
+
+if audit_choice != "yes":
+    print("Network monitoring tool stopped.")
+    break
+```
+
+The operator determines whether another audit session should begin.
+
+If the response is `yes`, execution returns to the beginning of the outer `while` loop.
+
+If the response is anything other than `yes`, `break` terminates the outer loop and the program stops.
+
+This completes the repeated audit workflow.
+
+---
+
+## 12. Network Operations Audit — Execution Flow
+
+The following flow diagram illustrates how the program moves between its loops, conditions, and control statements.
+
+```mermaid
+flowchart TD
+    A([Start]) --> B[Load network inventory]
+    B --> C[Start audit session]
+    C --> D[Initialize counters and audit state]
+    D --> E[Select next device]
+    E --> F{Device online?}
+
+    F -- No --> G[Increment offline counter]
+    G --> H[Continue outer loop]
+
+    F -- Yes --> I[Increment inspected counter]
+    I --> J[Select next operational check]
+    J --> K[Request operator input]
+    K --> L{Input valid?}
+
+    L -- No --> M[Display invalid input message]
+    M --> K
+
+    L -- Yes --> N{Check result}
+
+    N -- Pass --> O[Increment successful and total checks]
+    N -- Fail --> P[Increment failed and total checks]
+    N -- Skip --> Q[Set device skipped flag]
+    N -- Critical --> R[Set audit interrupted flag]
+
+    O --> S{More checks?}
+    P --> S
+
+    S -- Yes --> J
+    S -- No --> T[Complete device inspection]
+
+    Q --> U[Break inner loop]
+    U --> V[Continue with next device]
+
+    R --> W[Break inner loop]
+    W --> X{Audit interrupted?}
+    X -- Yes --> Y[Break outer device loop]
+
+    T --> Z{More devices?}
+    V --> Z
+
+    Z -- Yes --> E
+    Z -- No --> AA[Outer loop completes normally]
+
+    Y --> AB[Generate audit report]
+    AA --> AB
+
+    AA --> AC[Outer loop else executes]
+    AC --> AB
+
+    AB --> AD{Run another audit?}
+    AD -- Yes --> C
+    AD -- No --> AE([Stop])
+```
+
+### Important flow distinctions
+
+The diagram highlights three different loop-control outcomes:
+
+**Offline device — `continue`**
+
+The current device is skipped, and the outer loop proceeds to the next device.
+
+**Skip — inner-loop `break`**
+
+The remaining checks for the current device stop, but the outer device loop continues.
+
+**Critical — two levels of `break`**
+
+The inner loop stops first. The interruption flag then causes the outer device loop to stop as well.
+
+These distinctions are central to understanding loop control in nested structures.
+
+---
+
+## 13. Challenge Testing Scenarios
+
+The following scenarios can be used to verify that the implementation behaves correctly.
+
+| Scenario | Expected behaviour |
+|---|---|
+| Device is offline | Device is counted as offline; no checks are requested. |
+| All three checks pass | Three successful checks are recorded. |
+| One check fails | Failed count increases; audit continues. |
+| Operator enters invalid input | Input is requested again. |
+| Operator enters `skip` | Remaining checks for the current device stop; next device is processed. |
+| Operator enters `critical` | Current audit stops processing devices and produces a report. |
+| All devices are processed | Outer loop completes normally and its `else` executes. |
+| Operator chooses another audit | A fresh audit session begins with reset counters. |
+| Operator chooses to stop | Repeated audit loop terminates. |
+
+---
+
+## 14. Other Concepts to Consider
 
 The introductory lab establishes the fundamental loop constructs and their behaviour. Several related topics remain suitable for separate study.
 
-### 9.1 Intermediate loop concepts
+### 14.1 Intermediate loop concepts
 
 - Loop `else` with `while` loops.
 - More complex combinations of `break` and `continue`.
@@ -815,7 +1713,7 @@ The introductory lab establishes the fundamental loop constructs and their behav
 - Practical loop patterns involving multiple conditions.
 - More complex collection-processing operations.
 
-### 9.2 Advanced loop concepts
+### 14.2 Advanced loop concepts
 
 - List comprehensions.
 - Dictionary and set comprehensions.
@@ -826,7 +1724,7 @@ The introductory lab establishes the fundamental loop constructs and their behav
 - Performance considerations in large-scale iteration.
 - Vectorization and alternatives to explicit loops.
 
-### 9.3 Related Python concepts
+### 14.3 Related Python concepts
 
 - Built-in iteration functions such as `enumerate()` and `zip()`.
 - Dictionary iteration.
@@ -840,7 +1738,7 @@ They are not required to establish the fundamentals covered in this lab.
 
 ---
 
-## 10. Engineering Considerations When Working with Loops
+## 15. Engineering Considerations When Working with Loops
 
 Correct loop behaviour is important, but engineering applications also require attention to reliability, performance, and maintainability.
 
@@ -860,7 +1758,42 @@ Correct loop behaviour is important, but engineering applications also require a
 
 ---
 
-## 11. Final Takeaway
+## 16. Independent Coding Practice
+
+The Network Operations Audit challenge is not only an exercise in combining Python syntax.
+
+It is an opportunity to develop the ability to translate a practical problem into a working program without relying on AI-generated code.
+
+The independent implementation should be written in:
+
+`loops_hands_on.py`
+
+The challenge requirements and expected behaviour provide the specification. The reference implementation and explanations provide material for understanding and reviewing the problem.
+
+The independent attempt should be written from the first line to the last without asking an AI agent to generate or complete any part of the code.
+
+Python documentation, tutorials, and other non-AI learning resources may be used for research.
+
+The objective is to develop the ability to:
+
+- Understand a problem before writing code.
+- Identify the data required by an application.
+- Break a problem into logical operations.
+- Decide where repetition is necessary.
+- Select the appropriate loop construct.
+- Determine when conditions are required.
+- Track application state using variables.
+- Control execution using loop-control statements.
+- Test program behaviour.
+- Identify and correct errors independently.
+
+The final program does not have to look identical to the reference implementation. Different valid approaches are possible, provided that the specified requirements and behaviour are satisfied.
+
+The important outcome is the ability to produce a working solution independently.
+
+---
+
+## 17. Final Takeaway
 
 Loops provide the foundation for expressing repetition in software.
 
@@ -872,4 +1805,13 @@ These mechanisms appear throughout AI engineering, systems engineering, backend 
 
 Understanding loops is therefore not simply about learning how to repeat instructions. It is about understanding how software processes multiple items, responds to changing conditions, manages repeated operations, and controls execution.
 
+The Network Operations Audit challenge brings these concepts together in a practical engineering scenario. The independent implementation is where the concepts move beyond recognition and become actual programming ability.
+
+**The goal is not simply to understand code when it is presented. The goal is to become capable of producing that code independently.**
+
+Keep experimenting, researching, testing, and building. Hopefully, this challenge drives home how loops work and builds the confidence to approach the next programming problem without depending on an AI agent to write the solution.
+
 **Lab status:** Completed — Introductory Python Loops.
+
+**Hands-on challenge:** Network Operations Audit — Independent implementation.
+
